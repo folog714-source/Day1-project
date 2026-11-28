@@ -1,0 +1,546 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제주 동네 명소 가이드 | 함덕·세화·구좌·대정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', "sans-serif"],
+            serif: ['"Noto Serif KR"', "serif"],
+          },
+          colors: {
+            jeju: {
+              sand: "#F5F2EB",
+              cream: "#FAF8F4",
+              olive: "#3A3F2B",
+              "olive-dark": "#26291C",
+              ocean: "#1A6B7C",
+              tangerine: "#E86A33",
+              basalt: "#23201D",
+              line: "#E2DDD3",
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .rec-page {
+      display: none;
+      animation: pageFadeIn 0.35s ease;
+    }
+    .rec-page.active {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    html.dark body { background-color: #161513; color: #f1ede6; }
+    html.dark .bg-jeju-sand { background-color: #1c1a17 !important; }
+    html.dark .bg-jeju-cream { background-color: #24211d !important; }
+    html.dark .text-jeju-basalt { color: #f5f2eb !important; }
+    html.dark .text-stone-600, html.dark .text-stone-500 { color: #b8b1a6 !important; }
+    html.dark .border-jeju-line { border-color: #3a352f !important; }
+  </style>
+</head>
+<body class="bg-jeju-sand text-jeju-basalt font-sans antialiased min-h-screen flex flex-col">
+  <!-- Header (food.html과 동일 형식) -->
+  <header class="sticky top-0 z-30 bg-jeju-basalt text-white border-b border-white/15">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4 flex-wrap">
+      <a href="index.html" class="flex items-center gap-2.5 text-white hover:text-amber-200 transition">
+        <span class="text-xs tracking-widest uppercase border border-white/25 px-3 py-1.5 rounded-full">← 우리 동네 가이드</span>
+      </a>
+      <nav class="flex items-center gap-2 text-xs tracking-widest uppercase flex-wrap" aria-label="동네별 명소 바로가기">
+        <button type="button" id="spot-main-btn" onclick="openMainSpotView(true)" class="px-3 py-1.5 rounded-full text-white font-semibold bg-white/15 hover:bg-white/20 transition">메인</button>
+        <button type="button" class="spot-nav-btn px-3 py-1.5 rounded-full text-white/80 hover:bg-white/15 hover:text-amber-200 transition" data-town="hamdeok">함덕</button>
+        <button type="button" class="spot-nav-btn px-3 py-1.5 rounded-full text-white/80 hover:bg-white/15 hover:text-amber-200 transition" data-town="sehwa">세화</button>
+        <button type="button" class="spot-nav-btn px-3 py-1.5 rounded-full text-white/80 hover:bg-white/15 hover:text-amber-200 transition" data-town="gujwa">구좌</button>
+        <button type="button" class="spot-nav-btn px-3 py-1.5 rounded-full text-white/80 hover:bg-white/15 hover:text-amber-200 transition" data-town="daejeong">대정</button>
+        <a href="food.html" class="px-3 py-1.5 rounded-full text-amber-200 hover:bg-white/15 hover:text-white transition">맛집 가이드</a>
+        <a href="index.html?from=sport#favorites" class="px-3 py-1.5 rounded-full text-yellow-200 hover:bg-white/15 hover:text-white transition"> 즐겨찾기</a>
+        <button id="dark-toggle" type="button" class="text-xs border border-white/25 px-2.5 py-1 rounded-full hover:bg-white/15 transition"> 다크</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 상단: 제주 동네 명소 가이드 헤더 텍스트 -->
+  <section id="spot-hero" class="bg-jeju-cream border-b border-jeju-line">
+    <div class="max-w-4xl mx-auto px-5 py-10 text-center">
+      <span class="text-[11px] tracking-[0.2em] uppercase text-jeju-ocean font-bold block mb-2">JEJU LOCAL SPOTS</span>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-jeju-basalt mb-2">제주 동네 명소 가이드</h1>
+      <p class="text-sm text-stone-600">아래 슬라이드 이미지를 클릭하면 해당 지역의 명소 추천 페이지로 이동합니다.</p>
+    </div>
+  </section>
+
+  <!-- 중단: 4개 동네별 대표 명소 슬라이더 (총 4장) -->
+  <section id="spot-slider-section" class="py-10 px-5">
+    <div class="relative w-full max-w-5xl mx-auto h-72 sm:h-96 overflow-hidden bg-jeju-basalt text-white border border-jeju-line shadow-md">
+      <div class="slider-wrap relative w-full h-full">
+        <button class="slider-btn prev absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white text-xl flex items-center justify-center transition" type="button" aria-label="이전 동네">‹</button>
+        <button class="slider-btn next absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/80 text-white text-xl flex items-center justify-center transition" type="button" aria-label="다음 동네">›</button>
+        <div class="slider-dots absolute bottom-4 right-5 z-20 flex gap-2 bg-black/40 px-3 py-1 rounded-full">
+          <span class="dot active w-2 h-2 rounded-full bg-white cursor-pointer"></span>
+          <span class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
+          <span class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
+          <span class="dot w-2 h-2 rounded-full bg-white/50 cursor-pointer"></span>
+        </div>
+        <div class="slider-track flex w-full h-full transition-transform duration-500 ease-out">
+          <div class="spot-slide relative flex-none w-full h-full cursor-pointer" onclick="selectTown('hamdeok', true, false, true)">
+            <img class="w-full h-full object-cover brightness-75" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="함덕 명소" />
+            <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 to-transparent">
+              <span class="text-[11px] tracking-widest uppercase text-amber-200 block mb-1">함덕 명소 추천</span>
+              <strong class="font-serif text-xl sm:text-2xl block">함덕 (Hamdeok)</strong>
+              <span class="text-xs text-white/80">이미지 클릭 시 함덕 명소 3곳으로 이동 →</span>
+            </div>
+          </div>
+          <div class="spot-slide relative flex-none w-full h-full cursor-pointer" onclick="selectTown('sehwa', true, false, true)">
+            <img class="w-full h-full object-cover brightness-75" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1400&q=80" alt="세화 명소" />
+            <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 to-transparent">
+              <span class="text-[11px] tracking-widest uppercase text-amber-200 block mb-1">세화 명소 추천</span>
+              <strong class="font-serif text-xl sm:text-2xl block">세화 (Sehwa)</strong>
+              <span class="text-xs text-white/80">이미지 클릭 시 세화 명소 3곳으로 이동 →</span>
+            </div>
+          </div>
+          <div class="spot-slide relative flex-none w-full h-full cursor-pointer" onclick="selectTown('gujwa', true, false, true)">
+            <img class="w-full h-full object-cover brightness-75" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1400&q=80" alt="구좌 명소" />
+            <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 to-transparent">
+              <span class="text-[11px] tracking-widest uppercase text-amber-200 block mb-1">구좌 명소 추천</span>
+              <strong class="font-serif text-xl sm:text-2xl block">구좌 (Gujwa)</strong>
+              <span class="text-xs text-white/80">이미지 클릭 시 구좌 명소 3곳으로 이동 →</span>
+            </div>
+          </div>
+          <div class="spot-slide relative flex-none w-full h-full cursor-pointer" onclick="selectTown('daejeong', true, false, true)">
+            <img class="w-full h-full object-cover brightness-75" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" alt="대정 명소" />
+            <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/85 to-transparent">
+              <span class="text-[11px] tracking-widest uppercase text-amber-200 block mb-1">대정 명소 추천</span>
+              <strong class="font-serif text-xl sm:text-2xl block">대정 (Daejeong)</strong>
+              <span class="text-xs text-white/80">이미지 클릭 시 대정 명소 3곳으로 이동 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 하단: 동네별 명소 추천 페이지 (각 3개 카드, 이미지 클릭 시 연계 사이트 연결) -->
+  <main id="rec-container" class="flex-1 pb-16">
+    <div id="single-back-bar" class="hidden max-w-6xl mx-auto px-5 pt-8">
+      <button type="button" onclick="openMainSpotView(true)" class="inline-flex items-center gap-1.5 bg-jeju-cream border border-jeju-line hover:border-jeju-basalt text-jeju-basalt text-xs font-bold tracking-wider uppercase px-4 py-2 transition">
+        ← 메인으로 돌아가기
+      </button>
+    </div>
+
+    <!-- 함덕 명소 3선 -->
+    <section id="rec-hamdeok" class="rec-page active max-w-6xl mx-auto px-5">
+      <div class="mb-6 pt-4">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-teal-800 font-bold block mb-1">제주시 조천읍 · HAMDEOK</span>
+        <h2 class="font-serif text-2xl font-bold text-jeju-basalt">함덕 명소 3선</h2>
+        <p class="text-xs text-stone-500 mt-1">카드 이미지를 클릭하면 해당 명소 안내 사이트로 연결됩니다.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/함덕해수욕장" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="함덕해수욕장" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">함덕해수욕장</h3>
+              <p class="text-sm text-stone-600">맑은 에메랄드빛 바다와 하얀 모래사장, 얕은 수심으로 사계절 산책하기 좋은 대표 해변입니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 제주시 조천읍 조함해안로 525 (공항에서 북동쪽 약 20km)</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/서우봉%20둘레길" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="서우봉 둘레길" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">서우봉 둘레길</h3>
+              <p class="text-sm text-stone-600">제주올레 19코스 일부로 봄 유채꽃과 가을 코스모스, 함덕 바다와 한라산 전경을 조망할 수 있습니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 함덕해수욕장 동쪽 끝 산책로 입구 도보 진입</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/함덕%20구름다리" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80" alt="함덕 구름다리" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">함덕 서쪽 구름다리</h3>
+              <p class="text-sm text-stone-600">해변 서쪽 검은 현무암 위로 놓인 아치형 구름다리로 바다 위를 걷는 듯한 산책 코스입니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 함덕해수욕장 서쪽 해안 산책로 연결</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 세화 명소 3선 -->
+    <section id="rec-sehwa" class="rec-page max-w-6xl mx-auto px-5">
+      <div class="mb-6 pt-4">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-sky-800 font-bold block mb-1">제주시 구좌읍 · SEHWA</span>
+        <h2 class="font-serif text-2xl font-bold text-jeju-basalt">세화 명소 3선</h2>
+        <p class="text-xs text-stone-500 mt-1">카드 이미지를 클릭하면 해당 명소 안내 사이트로 연결됩니다.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/세화해변" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="세화해변" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">세화해변</h3>
+              <p class="text-sm text-stone-600">맑은 바다와 하얀 모래, 검은 현무암이 어우러진 한적한 해변으로 간조 시 넓은 백사장이 드러납니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 제주시 구좌읍 세화리 해맞이해안로 일대</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/세화민속오일시장" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=800&q=80" alt="세화해녀민속오일시장" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">세화해녀민속오일시장</h3>
+              <p class="text-sm text-stone-600">매월 끝자리 5·10일(5, 10, 15, 20, 25, 30일)에 열리는 바다 옆 전통시장으로 오전 방문을 추천합니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 제주시 구좌읍 해맞이해안로 1412</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/제주해녀박물관" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&fit=crop&w=800&q=80" alt="제주해녀박물관" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">제주해녀박물관</h3>
+              <p class="text-sm text-stone-600">제주 해녀의 삶과 문화를 전시로 만날 수 있으며, 세화해변·올레 20코스와 동선이 이어집니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 세화해변 인근 (정확한 도로명 주소 <span class="bg-amber-100 text-amber-800 px-1 font-bold">확인 필요</span>)</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 구좌 명소 3선 -->
+    <section id="rec-gujwa" class="rec-page max-w-6xl mx-auto px-5">
+      <div class="mb-6 pt-4">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-emerald-800 font-bold block mb-1">제주시 구좌읍 · GUJWA</span>
+        <h2 class="font-serif text-2xl font-bold text-jeju-basalt">구좌 명소 3선</h2>
+        <p class="text-xs text-stone-500 mt-1">카드 이미지를 클릭하면 해당 명소 안내 사이트로 연결됩니다.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/비자림" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=800&q=80" alt="비자림" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">비자림</h3>
+              <p class="text-sm text-stone-600">300~800년생 비자나무 약 2,570그루가 군락을 이루는 천연기념물 숲과 화산송이 산책로입니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 제주시 구좌읍 평대리 (월정리에서 차량 약 15~20분)</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/월정리해수욕장" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="월정리해수욕장" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">월정리해수욕장</h3>
+              <p class="text-sm text-stone-600">'달이 머문다'는 뜻을 가진 서정적인 해변으로 에메랄드빛 바다와 풍력발전기, 카페거리가 유명합니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 제주시 구좌읍 월정리 해안도로 일대</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/제주올레%2020코스" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="김녕-하도 올레길" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">제주올레 20코스 (김녕~하도)</h3>
+              <p class="text-sm text-stone-600">월정리와 세화리를 잇는 해안 도보 코스로 제주 동쪽 바다 풍경을 천천히 감상하기 좋습니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 월정리해수욕장 또는 세화해변 해안길 진입</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 대정 명소 3선 -->
+    <section id="rec-daejeong" class="rec-page max-w-6xl mx-auto px-5">
+      <div class="mb-6 pt-4">
+        <span class="text-[11px] tracking-[0.2em] uppercase text-stone-700 font-bold block mb-1">서귀포시 대정읍 · DAEJEONG</span>
+        <h2 class="font-serif text-2xl font-bold text-jeju-basalt">대정 명소 3선</h2>
+        <p class="text-xs text-stone-500 mt-1">카드 이미지를 클릭하면 해당 명소 안내 사이트로 연결됩니다.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/송악산%20둘레길" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="송악산 둘레길" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">송악산 둘레길</h3>
+              <p class="text-sm text-stone-600">약 2.8km 순환 코스(약 1시간 20~30분)로 가파도·마라도·형제섬과 해안 진지동굴을 볼 수 있습니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 서귀포시 대정읍 상모리 송악산 입구</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/모슬포항" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80" alt="모슬포항" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">모슬포항</h3>
+              <p class="text-sm text-stone-600">마라도·가파도 여객선 출항지이자 겨울철(11~2월) 방어 및 방어축제로 유명한 서남부 대표 항구입니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 서귀포시 대정읍 하모리 모슬포항 일대</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.visitjeju.net" target="_blank" rel="noopener">비짓제주(Visit Jeju)</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="bg-jeju-cream border border-jeju-line overflow-hidden shadow-sm flex flex-col">
+          <a class="block w-full h-52 bg-stone-200 overflow-hidden" href="https://map.naver.com/p/search/알뜨르비행장" target="_blank" rel="noopener">
+            <img class="w-full h-full object-cover hover:scale-105 transition duration-500" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="알뜨르비행장" />
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <h3 class="font-serif text-lg font-bold mb-1">알뜨르비행장 &amp; 셋알오름</h3>
+              <p class="text-sm text-stone-600">일제강점기 격납고와 고사포진지 등 제주 현대사의 아픈 역사를 돌아보는 대표적인 다크투어 코스입니다.</p>
+            </div>
+            <div class="text-xs text-stone-600 space-y-1 pt-3 border-t border-dashed border-jeju-line">
+              <p><strong>찾아가는 방법:</strong> 서귀포시 대정읍 상모리·송악산 인근 들판</p>
+              <p><strong>출처:</strong> <a class="text-jeju-ocean underline" href="https://www.telltrip.com" target="_blank" rel="noopener">텔트립(Telltrip)</a></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#1A1815] text-white/60 text-xs py-6 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="font-serif tracking-widest uppercase text-white/80">우리 동네 명소 가이드 · JEJU</div>
+      <a href="index.html" class="hover:text-white">← 우리 동네 가이드로 돌아가기</a>
+    </div>
+  </footer>
+
+  <script>
+    const townOrder = ["hamdeok", "sehwa", "gujwa", "daejeong"];
+    const recPages = document.querySelectorAll(".rec-page");
+    const navBtns = document.querySelectorAll(".spot-nav-btn");
+    const recContainer = document.getElementById("rec-container");
+    const spotHero = document.getElementById("spot-hero");
+    const spotSliderSection = document.getElementById("spot-slider-section");
+    const singleBackBar = document.getElementById("single-back-bar");
+
+    const slider = document.querySelector(".slider-wrap");
+    const track = slider.querySelector(".slider-track");
+    const slides = slider.querySelectorAll(".spot-slide");
+    const dots = slider.querySelectorAll(".dot");
+    const prevBtn = slider.querySelector(".slider-btn.prev");
+    const nextBtn = slider.querySelector(".slider-btn.next");
+    let current = 0;
+    let timer = null;
+
+    function goTo(index) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => {
+        d.classList.toggle("active", i === current);
+        d.classList.toggle("bg-white", i === current);
+        d.classList.toggle("bg-white/50", i !== current);
+      });
+
+      const syncedTown = townOrder[current];
+      recPages.forEach((p) => p.classList.toggle("active", p.id === `rec-${syncedTown}`));
+      navBtns.forEach((btn) => {
+        const isActive = btn.dataset.town === syncedTown;
+        btn.classList.toggle("bg-white/15", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("font-semibold", isActive);
+        btn.classList.toggle("text-white/80", !isActive);
+      });
+    }
+
+    function openMainSpotView(push = true) {
+      spotHero.classList.remove("hidden");
+      spotSliderSection.classList.remove("hidden");
+      singleBackBar.classList.add("hidden");
+      const mainBtn = document.getElementById("spot-main-btn");
+      mainBtn?.classList.add("bg-white/15", "text-white", "font-semibold");
+      mainBtn?.classList.remove("text-white/80");
+      navBtns.forEach((btn) => {
+        btn.classList.remove("bg-white/15", "text-white", "font-semibold");
+        btn.classList.add("text-white/80");
+      });
+      if (push) {
+        history.pushState({ mode: "main", town: townOrder[current] }, "", "#main");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectTown(town, scrollToRec = false, singleView = false, push = true) {
+      const target = townOrder.includes(town) ? town : "hamdeok";
+      goTo(townOrder.indexOf(target));
+
+      if (singleView) {
+        const mainBtn = document.getElementById("spot-main-btn");
+        mainBtn?.classList.remove("bg-white/15", "text-white", "font-semibold");
+        mainBtn?.classList.add("text-white/80");
+        navBtns.forEach((btn) => {
+          const isActive = btn.dataset.town === target;
+          btn.classList.toggle("bg-white/15", isActive);
+          btn.classList.toggle("text-white", isActive);
+          btn.classList.toggle("font-semibold", isActive);
+          btn.classList.toggle("text-white/80", !isActive);
+        });
+        spotHero.classList.add("hidden");
+        spotSliderSection.classList.add("hidden");
+        singleBackBar.classList.remove("hidden");
+        if (push) {
+          history.pushState({ mode: "single", town: target }, "", `#${target}`);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (scrollToRec) {
+        recContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function start() {
+      if (timer) return;
+      timer = setInterval(() => goTo(current + 1), 10000);
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    prevBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(current - 1); });
+    nextBtn.addEventListener("click", (e) => { e.stopPropagation(); goTo(current + 1); });
+    dots.forEach((dot, i) => dot.addEventListener("click", (e) => { e.stopPropagation(); goTo(i); }));
+
+    navBtns.forEach((btn) => btn.addEventListener("click", () => selectTown(btn.dataset.town, false, true, true)));
+
+    window.addEventListener("popstate", (e) => {
+      if (e.state?.mode === "single" && e.state?.town) {
+        selectTown(e.state.town, false, true, false);
+      } else {
+        openMainSpotView(false);
+        const hashTown = location.hash.replace("#", "");
+        if (townOrder.includes(hashTown)) {
+          selectTown(hashTown, false, false, false);
+        }
+      }
+    });
+
+    slider.addEventListener("mouseenter", stop);
+    slider.addEventListener("mouseleave", start);
+
+    const hashTown = location.hash.replace("#", "");
+    if (townOrder.includes(hashTown)) {
+      history.replaceState({ mode: "single", town: hashTown }, "", `#${hashTown}`);
+      selectTown(hashTown, false, true, false);
+    } else {
+      history.replaceState({ mode: "main", town: "hamdeok" }, "", "#main");
+      selectTown("hamdeok", false, false, false);
+    }
+    start();
+
+    // 다크 모드
+    const darkToggle = document.getElementById("dark-toggle");
+    function applyDark(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      darkToggle.textContent = isDark ? " 라이트" : " 다크";
+      localStorage.setItem("jeju_dark_mode", isDark ? "1" : "0");
+    }
+    applyDark(localStorage.getItem("jeju_dark_mode") === "1");
+    darkToggle.addEventListener("click", () => applyDark(!document.documentElement.classList.contains("dark")));
+
+    // 각 명소 카드에 즐겨찾기 버튼 자동 추가
+    function getFavs() {
+      try { return JSON.parse(localStorage.getItem("jeju_favorites") || "[]"); } catch { return []; }
+    }
+    function saveFavs(list) {
+      localStorage.setItem("jeju_favorites", JSON.stringify(list));
+      renderFavButtons();
+    }
+    document.querySelectorAll("#rec-container article").forEach((card, idx) => {
+      const title = card.querySelector("h3")?.textContent?.trim() || `명소 ${idx + 1}`;
+      const url = card.querySelector("a")?.getAttribute("href") || "sport.html";
+      const id = `spot-${idx}-${title}`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "fav-btn mt-2 text-xs font-bold px-3 py-1.5 border border-jeju-line hover:border-jeju-tangerine transition";
+      btn.dataset.favId = id;
+      btn.dataset.favTitle = title;
+      btn.dataset.favCat = "명소";
+      btn.dataset.favUrl = url;
+      btn.addEventListener("click", () => {
+        const favs = getFavs();
+        const exists = favs.some((f) => f.id === id);
+        saveFavs(exists ? favs.filter((f) => f.id !== id) : [...favs, { id, title, cat: "명소", url }]);
+      });
+      card.querySelector(".p-5")?.appendChild(btn);
+    });
+    function renderFavButtons() {
+      const favs = getFavs();
+      document.querySelectorAll(".fav-btn").forEach((btn) => {
+        const saved = favs.some((f) => f.id === btn.dataset.favId);
+        btn.textContent = saved ? "♥ 저장됨" : "♡ 즐겨찾기";
+        btn.classList.toggle("text-jeju-tangerine", saved);
+      });
+    }
+    renderFavButtons();
+  </script>
+</body>
+</html>
